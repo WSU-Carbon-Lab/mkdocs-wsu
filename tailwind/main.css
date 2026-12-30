@@ -21,8 +21,10 @@
 @import "./toc.css" layer(base);
 @import "./input.css" layer(base);
 @import "./excalidraw.css" layer(base);
+@import "./wsu.css" layer(base);
 
 @theme {
+	--font-display: "Newsreader", Georgia, Cambria, serif;
 	--breakpoint-3xl: 100rem; /* 1600px */
 	--breakpoint-4xl: 125rem; /* 2000px */
 	--container-7xl: 87.5rem; /* 1400px */

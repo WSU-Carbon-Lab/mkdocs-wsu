@@ -14,8 +14,6 @@ permissions:
 jobs:
   wheel:
     runs-on: ubuntu-latest
-    # Running this action on a fork will likely fail anyway
-    if: github.event.repository.fork == false
 
     env:
       # Configure a constant location for the uv cache
@@ -88,7 +86,7 @@ jobs:
           ls -alh --color=auto .
 
       - name: Install wheel
-        run: pip install ./mkdocs_shadcn*.whl
+        run: pip install ./mkdocs_wsu*.whl
 
       - name: Generate minimal site
         run: |
@@ -96,7 +94,7 @@ jobs:
           cd site
           echo -e "# Minimal Testing Site" > docs/index.md
           echo -e 'site_name: "Minimal Testing Site"' > mkdocs.yml
-          echo -e "theme:\n  name: shadcn" >> mkdocs.yml
+          echo -e "theme:\n  name: wsu" >> mkdocs.yml
           echo -e "plugins:\n  - search\n  - excalidraw" >> mkdocs.yml
           echo -e "markdown_extensions:\n  - admonition\n  - codehilite\n  - fenced_code\n  - extra\n  - shadcn.extensions.echarts.alpha" >> mkdocs.yml
           cat mkdocs.yml

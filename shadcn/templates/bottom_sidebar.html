@@ -1,66 +1,47 @@
-<dialog id="bottom-sidebar" onclick="onBottomSidebarDialogClick(event)" class="bg-transparent"
-    style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 58px); min-width: max-content; --radix-popper-transform-origin: 0% 0px; will-change: transform; z-index: 50; --radix-popper-available-width: 504px; --radix-popper-available-height: 857px; --radix-popper-anchor-width: 72.94999694824219px; --radix-popper-anchor-height: 32px;">
-    <div data-side="bottom" data-align="start" data-state="open" role="dialog" data-slot="popover-content"
-        class="text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 origin-(--radix-popover-content-transform-origin) border outline-hidden bg-background/90 no-scrollbar h-(--radix-popper-available-height) w-(--radix-popper-available-width) overflow-y-auto rounded-none border-none p-0 shadow-none backdrop-blur duration-100"
-        style="--radix-popover-content-transform-origin: var(--radix-popper-transform-origin); --radix-popover-content-available-width: var(--radix-popper-available-width); --radix-popover-content-available-height: var(--radix-popper-available-height); --radix-popover-trigger-width: var(--radix-popper-anchor-width); --radix-popover-trigger-height: var(--radix-popper-anchor-height);"
-        tabindex="-1">
-        <div class="flex flex-col gap-12 overflow-auto px-6 py-6">
-            {% if nav|length > 1 %}
-            {% set top_items = nav|selectattr("is_page")|sort(attribute="meta.order") %}
-            {% set other_items = nav|rejectattr("is_page")|list %}
+<dialog id="bottom-sidebar" onclick="onBottomSidebarDialogClick(event)" class="mobile-nav" aria-label="{{ _('Menu') }}">
+    <nav>
+        {% if nav|length > 1 %}
+        <ul>
+            {% for item in nav|selectattr("is_page")|sort(attribute="meta.order") %}
+            {% include "templates/partials/mobile_nav_item.html" %}
+            {% endfor %}
+        </ul>
+        {# with chapters, only the pages of the current one #}
+        {% if chapter %}
+        {% if chapters|length > 1 %}
+        {# first, as the current chapter may be long #}
+        <p>{{ _("Other chapters") }}</p>
+        {% include "templates/partials/mobile_chapters.html" %}
+        <p>{{ chapter.title }}</p>
+        {% endif %}
+        <ul>
+            {% for item in chapter.children %}
+            {% include "templates/partials/mobile_nav_item.html" %}
+            {% endfor %}
+        </ul>
+        {% elif chapters %}
+        {% include "templates/partials/mobile_chapters.html" %}
+        {% else %}
+        {% for section in nav|rejectattr("is_page") %}
+        {% if section.children %}
+        <p>{{ section.title }}</p>
+        <ul>
+            {% for item in section.children %}
+            {% include "templates/partials/mobile_nav_item.html" %}
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+        {% endif %}
 
-            {% if top_items|length > 0 %}
-            <div class="flex flex-col gap-4">
-                <div class="text-muted-foreground text-sm font-medium">{{ _("Menu") }}</div>
-                <div class="flex flex-col gap-3">
-                    {% for top_item in top_items %}
-                    <a class="text-2xl font-medium" href="{{ top_item.url | url }}">
-                        {% if top_item.meta and top_item.meta.sidebar_title %}
-                        {{ top_item.meta.sidebar_title }}
-                        {% else %}
-                        {{ top_item.title }}
-                        {% endif %}
-                    </a>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endif %}
-
-            {% if other_items|length > 0 %}
-            <div class="flex flex-col gap-8">
-                {% for top_item in other_items %}
-                <div class="flex flex-col gap-4">
-                    <div class="text-muted-foreground text-sm font-medium">{{ top_item.title }}</div>
-                    {% if top_item.children %}
-                    <div class="flex flex-col gap-3">
-                        {% for sidebar_item in top_item.children|selectattr("is_page")|sort(attribute="meta.order") %}
-                        <a class="text-2xl font-medium" href="{{ sidebar_item.url | url}}">
-                            {% if sidebar_item.meta and sidebar_item.meta.sidebar_title %}
-                            {{ sidebar_item.meta.sidebar_title }}
-                            {% else %}
-                            {{ sidebar_item.title }}
-                            {% endif %}
-                        </a>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
-            {% endif %}
-
-            {% if config.theme.topbar_links %}
-            <div class="flex flex-col gap-4">
-                <div class="text-muted-foreground text-sm font-medium">{{ _("Links") }}</div>
-                <div class="flex flex-col gap-3">
-                    {% for link_name, href in config.theme.topbar_links.items() %}
-                    <a class="text-2xl font-medium" href="{{ href | url }}">{{ link_name }}</a>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endif %}
-
-        </div>
-    </div>
+        {% if config.theme.topbar_links %}
+        <p>{{ _("Links") }}</p>
+        <ul>
+            {% for link_name, href in config.theme.topbar_links.items() %}
+            <li><a href="{{ href | url }}">{{ link_name }}</a></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </nav>
 </dialog>

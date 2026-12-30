@@ -1,0 +1,6 @@
+{#- the filter comes from the search plugin, which can be disabled -#}
+{%- if "page_heading" is filter -%}
+{{ page | page_heading }}
+{%- else -%}
+{{ page.meta.title or page.title }}
+{%- endif -%}

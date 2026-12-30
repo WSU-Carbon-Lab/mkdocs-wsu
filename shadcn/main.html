@@ -21,19 +21,19 @@
     {%- elif config.theme.icon %}
     <link href="{{ config.theme.icon | url }}" rel="icon" />
     {%- else %}
-    <link href="{{ 'img/favicon.ico' | url }}" rel="icon" />
+    <link href="{{ 'img/favicon.svg' | url }}" rel="icon" />
     {%- endif %}
 
     <link href="{{ 'css/base.css' | url }}" rel="stylesheet" />
     <link href="{{ 'css/geist.css' | url }}" rel="stylesheet" />
 
-    {% if "codehilite" in config.markdown_extensions %}
+    {% if "codehilite" in config.markdown_extensions or "pymdownx.highlight" in config.markdown_extensions %}
     {% include "templates/external/pygments.html" %}
     {% endif %}
 
     <style>
         :root {
-            --theme-accent: {{ config.theme.accent or "oklch(62.3% 0.214 259.815)" }};
+            --theme-accent: {{ config.theme.accent or "var(--primary)" }};
         }
     </style>
 
@@ -47,7 +47,7 @@
     {%- endfor %}
     {% endif %}
 
-    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+    <script integrity="sha384-S9GBUZyac5K4+Qa0k9Igl3+9wGNW6onzXziVp1CPBSclL36v+rCsC4LFstp1vm3y"
         src="{{ 'js/callbacks.js' | url }}"></script>
     <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
         src="{{ 'js/toc.js' | url }}"></script>
@@ -60,8 +60,12 @@
     {% include "templates/external/echarts.html" %}
     {% endif %}
 
-    {% if "shadcn/excalidraw" in config.plugins and is_dev_server %}
+    {% if ("shadcn/excalidraw" in config.plugins or "wsu/excalidraw" in config.plugins) and is_dev_server %}
     {% include "templates/external/excalidraw.html" %}
+    {% endif %}
+
+    {% if page and page.content and '<pre class="mermaid">' in page.content %}
+    {% include "templates/external/mermaid.html" %}
     {% endif %}
 
     {% if "toc" in config.markdown_extensions %}
@@ -77,18 +81,21 @@
     <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
         {% include "templates/header.html" %}
         <main class="flex flex-1 flex-col">
+            {% if home %}
+            {% include "templates/home.html" %}
+            {% include "templates/bottom_sidebar.html" %}
+            {% else %}
             <div class="container-wrapper flex flex-1 flex-col px-2">
                 <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
                     data-slot="sidebar-wrapper"
                     style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
                     <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
                         data-slot="sidebar">
-                        <div class="h-9"></div>
                         <div
-                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                            class="pointer-events-none absolute top-0 z-10 h-7 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background to-transparent">
                         </div>
                         <div
-                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                            class="absolute top-8 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
                         </div>
                         <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
                             data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
@@ -96,6 +103,9 @@
                             {% include "templates/sidebar.html" %}
                             {% endif %}
                         </div>
+                        {% if other_chapters and not config.theme.topbar_sections and page.meta.hide_sidebar != true %}
+                        {% include "templates/partials/other_chapters.html" %}
+                        {% endif %}
                     </div>
                     <div class="h-full w-full">
                         <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
@@ -123,6 +133,7 @@
                     </div>
                 </div>
             </div>
+            {% endif %}
         </main>
         {% include "templates/footer.html" %}
     </div>
@@ -138,12 +149,20 @@
     {%- endfor %}
     {% endif %}
 
+    <script integrity="sha384-yobprmbu3bCPWzxXUJB+i/Bja3mScnfcJm/Tw76cAFktKZHEDBhv8F//xL2uGfB8" src="{{ 'js/code-notes.js' | url }}"></script>
+    <script integrity="sha384-vLEfQB67E2JfC9kdvsjo0NAnRxEwmB1exvPVVp5Z/Xwvoem1cpk0uvolOMM8XdyD" src="{{ 'js/keyboard.js' | url }}"></script>
     <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
         src="{{ 'js/copy-button.js' | url }}"></script>
     <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
         src="{{ 'js/sidebar.js' | url }}"></script>
     <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
         src="{{ 'js/slider.js' | url }}"></script>
+    {% if chapters is defined %}
+    <script integrity="sha384-JAoLfnVUUj55Zd6EDmcaUiS9JJ1KimcF7AuB+p8zrL2h2/R5T+WOrrI4Gq9f29sB" src="{{ 'js/home.js' | url }}"></script>
+    {% endif %}
+    {% if home and home.figure == "sphere" %}
+    <script integrity="sha384-nArL50UGw196LMxbphcio7OqKRVkmGHujMOo2HphJvC9gVgRV9DKpuTeItsMH7HW" src="{{ 'js/sphere.js' | url }}"></script>
+    {% endif %}
     <script>updatePygmentsStylesheet();</script>
     {% if config.theme.show_stargazers %}
     <script>fetchStargazers("{{ config.repo_url }}");</script>

@@ -9,7 +9,7 @@
 {{ config.theme.icon | iconify }}
 {% endif %}
 {% else %}
-{% with override_class="size-5" %}
-{% include "icons/shadcn.svg" %}
+{% with override_class=override_class or "size-6" %}
+{% include "icons/wsu.svg" %}
 {% endwith %}
 {% endif %}

@@ -1,133 +1,69 @@
+# mkdocs-wsu
 
-![banner](./.github/assets/banner.png)
+MkDocs theme of the [WSU Carbon Lab](https://labs.wsu.edu/carbon/), for Python projects and courses. It shares the look of [X-ray Atlas](https://xrayatlas.wsu.edu).
 
-<p align="center">
-  <a href="https://github.com/squidfunk/mkdocs-shadcn/actions"><img
-    src="https://github.com/asiffer/mkdocs-shadcn/actions/workflows/testing.yaml/badge.svg"
-    alt="Testing"
-  /></a>
-  <a href="https://pypistats.org/packages/mkdocs-shadcn"><img
-    src="https://img.shields.io/pypi/dm/mkdocs-shadcn.svg"
-    alt="Downloads"
-  /></a>
-  <a href="https://pypi.org/project/mkdocs-shadcn"><img
-    src="https://img.shields.io/pypi/v/mkdocs-shadcn.svg"
-    alt="Python Package Index"
-  /></a>
-</p>
-
-
-![screenshot](./.github/assets/screenshot.png)
-
-
-> [!IMPORTANT]  
-> This is an unofficial port of shadcn/ui to MkDocs, and is not affiliated with [@shadcn](https://twitter.com/shadcn).
-
-
-## Documentation
-
-Yes, yes, the [documentation](https://asiffer.github.io/mkdocs-shadcn/) is built with this theme.
+![The home page of the X-ray scattering course](./.github/assets/screenshot.png)
 
 ## Quick start
 
-`mkdocs-shadcn` can be installed with `pip` (you may also need `Pygments` for syntax highlighting).
-
 ```shell
-pip install mkdocs-shadcn
+uv add --dev "mkdocs-wsu @ git+https://github.com/WSU-Carbon-Lab/mkdocs-wsu"
 ```
-
-Add the following line to `mkdocs.yml`:
 
 ```yaml
+# mkdocs.yml
+site_name: My project
 theme:
-  name: shadcn
+  name: wsu
 ```
 
-> [!NOTE]  
-> [MkDocs is stale](https://fpgmaas.com/blog/collapse-of-mkdocs/). You can use [ProperDocs](https://github.com/ProperDocs/properdocs) as a drop-in replacement.
+See [Python projects](./pages/docs/12_python_projects.md) for a complete configuration, and [Get started](./pages/docs/10_get_started.md#migrate-from-mkdocs-rsoxs) to migrate from `mkdocs-rsoxs`.
 
-## Extensions
+## Relation to mkdocs-shadcn
 
-The theme tries to support the built-in extensions along with some `pymdownx` ones. 
+This is a fork of [mkdocs-shadcn](https://github.com/asiffer/mkdocs-shadcn) by [@asiffer](https://github.com/asiffer), released under the same [MIT license](./LICENSE). The Python module is still called `shadcn`, which keeps upstream updates easy to merge:
 
-- [x] [`admonition`](https://python-markdown.github.io/extensions/admonition/)
-- [x] [`codehilite`](https://python-markdown.github.io/extensions/code_hilite/)
-- [x] [`fenced_code`](https://python-markdown.github.io/extensions/fenced_code_blocks/)
-- [x] [`footnotes`](https://python-markdown.github.io/extensions/footnotes/)
-- [x] [`pymdownx.tabbed`](https://facelessuser.github.io/pymdown-extensions/extensions/tabbed/)
-- [x] [`pymdownx.blocks.caption`](https://facelessuser.github.io/pymdown-extensions/extensions/blocks/plugins/caption/) 
-- [x] [`pymdownx.blocks.details`](https://facelessuser.github.io/pymdown-extensions/extensions/blocks/plugins/details/) 
-- [x] [`pymdownx.blocks.tab`](https://facelessuser.github.io/pymdown-extensions/extensions/blocks/plugins/tab/) 
-- [x] [`pymdownx.progressbar`](https://facelessuser.github.io/pymdown-extensions/extensions/progressbar/)
-- [x] [`pymdownx.arithmatex`](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/)
-- [x] builtin [`shadcn.echarts`](https://asiffer.github.io/mkdocs-shadcn/extensions/echarts/)
-- [x] builtin [`shadcn.iconify`](https://asiffer.github.io/mkdocs-shadcn/extensions/iconify/)
-- [x] builtin [`shadcn.codexec`](https://asiffer.github.io/mkdocs-shadcn/extensions/codexec/) 
-
-
-## Plugins
-
-- [x] builtin [`excalidraw`](https://excalidraw.com/) - With this plugin, you can directly edit your excalidraw scene in dev mode (kind of WYSIWYG) while it is rendered as svg at build time
-- [x] [`mkdocstrings`](https://mkdocstrings.github.io/) - a MkDocs plugin for auto-generating API documentation from docstrings. (alpha)
-- [x] taylor-made `autonumber` plugin to automatically number and reference some elements (figures, tables, equations...)
-- [x] [`mike`](https://github.com/jimporter/mike) - A Python utility that makes it easy to deploy multiple versions of your MkDocs-powered docs to a Git branch.
-
-## Developers
-
-This project is open to contributions. In general, we need to apply the shadcn/ui style to already existing plugins or extensions. 
-
-We recently release the css sources we use to style the theme. It mainly uses [`tailwindcss`](https://tailwindcss.com/).
-
-### Setup
-
-First clone the repo:
 ```shell
-git clone https://github.com/asiffer/mkdocs-shadcn
-cd mkdocs-shadcn
+git remote add upstream https://github.com/asiffer/mkdocs-shadcn
+git fetch upstream
+git merge upstream/master
+bun run build
 ```
 
-Then you can install python dependencies ([`uv`](https://docs.astral.sh/uv/) required),
+The identity is in [`tailwind/wsu.css`](./tailwind/wsu.css) (colors, typography, footer) and in `shadcn/css/pygments/wsu-*.css` (code). Because of the shared module, do not install both packages in the same environment.
+
+## Development
+
+You need [uv](https://docs.astral.sh/uv/) and [bun](https://bun.sh/).
+
 ```shell
 uv sync --all-extras
-```
-
-and pre-commits:
-
-```shell
+bun install
 uv run pre-commit install
 ```
 
-Finally, you can install tailwind with your favourite package manager (npm, yarn, bun, etc.):
+The site in `pages/` is both the documentation and the test bench. Run these two commands in parallel:
 
 ```shell
-bun install
+uv run manage.py runserver  # serve pages/
+bun dev                     # compile tailwind/ to shadcn/css/base.css
 ```
 
-### Dev mode
-
-We use the project pages to as a test project for this theme. You can run the local server in the `pages/` subdirectory.
+After a change in `shadcn/js/`, refresh the integrity attributes of the templates, or browsers will refuse the script:
 
 ```shell
-cd pages/
-uv run mkdocs serve --watch-theme -w ..
+uv run manage.py integrity --force
 ```
 
-In parallel, you are likely to run the tailwind watcher to compile the css sources. In the root folder:
+The curve above the footer is the computed scattering of a sphere. Its parameters are in `internal/curve.py`:
 
 ```shell
-bun dev
+uv run manage.py curve
 ```
 
-### Testing
+### Tests
 
-Tests are managed by [`pytest`](https://docs.pytest.org/en/stable/) and are located in the [tests/](https://github.com/asiffer/mkdocs-shadcn/tree/master/tests) folder.
-
-Currently we test:
-- browser issue through [playwright](https://playwright.dev/)
-- [mike](https://github.com/jimporter/mike) integration
-
-
-You can run them as follows.
 ```shell
-uv run pytest -xvs .
+uv run playwright install chromium
+uv run pytest
 ```

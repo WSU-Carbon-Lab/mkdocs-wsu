@@ -6,9 +6,12 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-from bs4 import BeautifulSoup
 
 from internal.common import THEME_PATH, info, log
+
+SCRIPT_TAG = re.compile(r"<script\b(?:[^>\"]|\"[^\"]*\")*>")
+SOURCE = re.compile(r"src=\"[^\"]*'([a-zA-Z0-9_./-]+[.]js)'")
+INTEGRITY = re.compile(r" ?integrity=\"[^\"]*\"")
 
 
 def list_templates(directory: Path):
@@ -33,32 +36,24 @@ def integrity(
     ] = False,
 ):
     """Generate integrity attributes for all <script src=""></script>
-    tags in the templates.
+    tags in the templates. The rest of the templates is left as is.
     """
-    attrs_filter = {"src": True}
-    if not force:
-        attrs_filter["integrity"] = False
+
+    def update(match: re.Match) -> str:
+        tag = match.group(0)
+        source = SOURCE.search(tag)
+        if not source or (INTEGRITY.search(tag) and not force):
+            return tag
+        log(f"Processing script: {source.group(1)}")
+        digest = sha384((THEME_PATH / source.group(1)).read_bytes()).digest()
+        attribute = f' integrity="sha384-{b64encode(digest).decode()}"'
+        if INTEGRITY.search(tag):
+            return INTEGRITY.sub(attribute, tag)
+        return "<script" + attribute + tag[len("<script") :]
 
     for file in get_templates():
-        save = False
-        with open(file, "r") as f:
-            content = f.read()
-            soup = BeautifulSoup(content, "html.parser")
-            for script in soup.find_all("script", attrs=attrs_filter):  # type: ignore
-                src = script["src"]
-                if not isinstance(src, str):
-                    continue
-
-                match = re.search(r"[']([a-zA-Z0-9_./-]+[.]js)[']", src)
-                if match:
-                    source = match.group(1)
-                    log(f"Processing script: {source} in file {file}")
-                    with open(THEME_PATH / source, "rb") as f:
-                        a = b64encode(sha384(f.read()).digest())
-                        integrity = f"sha384-{a.decode()}"
-                        script["integrity"] = integrity
-                        save = True
-            if save:
-                with open(file, "w") as f:
-                    f.write(str(soup))
-                info(f"Updated integrity attributes in {file}")
+        content = file.read_text(encoding="utf-8")
+        updated = SCRIPT_TAG.sub(update, content)
+        if updated != content:
+            file.write_text(updated, encoding="utf-8")
+            info(f"Updated integrity attributes in {file}")

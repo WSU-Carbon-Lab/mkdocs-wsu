@@ -1,5 +1,5 @@
 article {
-	@apply mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-neutral-800 md:px-0 lg:py-8 dark:text-neutral-300;
+	@apply mx-auto flex w-full max-w-[45rem] min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-foreground md:px-0 lg:py-8;
 }
 
 #summary {
@@ -64,7 +64,7 @@ article ol {
 }
 
 article pre {
-	@apply block mb-4 mt-6 max-h-162.5 rounded-xl py-4 px-4;
+	@apply block mb-4 mt-6 rounded-xl py-4 px-4;
 }
 
 article > pre {

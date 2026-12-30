@@ -1,0 +1,19 @@
+{# the title and the own pages of the current chapter, or a link to each chapter out of them #}
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    {% if chapter %}
+    <p class="font-display px-2 pb-1 text-[1.05rem] leading-snug font-medium">{{ chapter.title }}</p>
+    {% endif %}
+    <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+        {% if chapter %}
+        {% for sidebar_item in chapter.children|selectattr("is_page") %}
+        {% include "templates/sidebar_item.html" %}
+        {% endfor %}
+        {% else %}
+        {% for item in chapters if item|first_page %}
+        {% with sidebar_item = {"title": item.title, "url": (item|first_page).url, "active": false} %}
+        {% include "templates/sidebar_item.html" %}
+        {% endwith %}
+        {% endfor %}
+        {% endif %}
+    </ul>
+</div>

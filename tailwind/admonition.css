@@ -1,50 +1,84 @@
-/* article .admonition {
-  @apply w-full px-4 py-3 [&:not(:first-child)]:mt-6 relative rounded-lg border text-sm text-foreground bg-muted/50;
-} */
+/* Admonitions and collapsible blocks share the same frame: a neutral card
+   whose title carries an icon and a tone. Exercises (`example`) get the
+   crimson one, since they are what the reader has to act on. */
 
-article .admonition {
-	@apply relative border px-4 py-3 text-sm w-auto rounded-xl border-surface bg-surface text-card-foreground/80 md:-mx-1 [&_code]:border [&_code]:bg-transparent mt-6;
+article :is(.admonition, details:not(.doc details)) {
+	--tone: var(--tone-note);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
+	@apply relative w-auto mt-6 rounded-xl border border-border bg-card px-5 py-4 text-[0.95rem] leading-relaxed text-card-foreground;
 }
 
-article .admonition > p:nth-child(1) {
-	@apply inline m-0!;
+article :is(.admonition, details):is(.info, .abstract, .question, .todo) {
+	--tone: var(--tone-info);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E");
 }
 
-article .admonition > p:nth-child(2) {
-	@apply inline m-0!;
+article :is(.admonition, details):is(.tip, .hint, .important) {
+	--tone: var(--tone-tip);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.7c.6.5.8 1 .8 1.8h6c0-.8.2-1.3.8-1.8A6 6 0 0 0 12 3Z'/%3E%3C/svg%3E");
 }
 
-article .admonition > p.admonition-title {
-	@apply font-bold;
+article :is(.admonition, details):is(.success, .check, .done) {
+	--tone: var(--tone-tip);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5'/%3E%3C/svg%3E");
 }
 
+article :is(.admonition, details):is(.example, .exercise) {
+	--tone: var(--link);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9'/%3E%3C/svg%3E");
+	border-color: color-mix(in oklab, var(--crimson) 35%, var(--border));
+	background-color: color-mix(in oklab, var(--crimson) 4%, var(--card));
+}
+
+article :is(.admonition, details):is(.warning, .caution, .attention) {
+	--tone: var(--tone-warning);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 20h18.4ZM12 10v4M12 17h.01'/%3E%3C/svg%3E");
+	border-color: color-mix(in oklab, var(--tone) 40%, var(--border));
+	background-color: color-mix(in oklab, var(--tone) 6%, var(--card));
+}
+
+article :is(.admonition, details):is(.danger, .error, .bug, .failure) {
+	--tone: var(--tone-danger);
+	--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3h8l5 5v8l-5 5H8l-5-5V8ZM12 8v5M12 16h.01'/%3E%3C/svg%3E");
+	border-color: color-mix(in oklab, var(--tone) 55%, var(--border));
+	background-color: color-mix(in oklab, var(--tone) 9%, var(--card));
+}
+
+article .admonition > .admonition-title,
+article details:not(.doc details) > summary {
+	@apply relative m-0 pl-7 font-semibold leading-snug;
+	color: var(--tone);
+}
+
+article .admonition > .admonition-title::before,
+article details:not(.doc details) > summary::before {
+	@apply absolute left-0 top-[0.13em] size-[1.1em];
+	content: "";
+	background-color: currentColor;
+	mask: var(--icon) center / contain no-repeat;
+}
+
+article .admonition > p:not(.admonition-title) {
+	@apply mt-3;
+}
+
+article .admonition > .admonition-title + p {
+	@apply mt-1.5;
+}
+
+article .admonition :is(ul, ol) {
+	@apply my-3;
+}
+
+article .admonition > :last-child {
+	@apply mb-0;
+}
+
+/* code inside a card sits on the page color */
 article .admonition .codehilite {
-	@apply mt-2 bg-background/40;
+	@apply mt-3;
 }
 
-article .admonition.danger {
-	@apply border-destructive/50 bg-destructive/10 dark:border-destructive dark:bg-destructive/50 [&_code]:border-destructive/10 dark:[&_code]:border-destructive/20;
-}
-
-/* see https://ui.shadcn.com/docs/components/chart#your-first-chart */
-article .admonition.warning {
-	@apply border-warning bg-warning/10 [&_code]:border-warning/10 dark:[&_code]:border-warning/40;
-}
-
-article .admonition.info {
-	@apply bg-blue-50 border-blue-600 dark:border-blue-900 dark:bg-blue-950 mb-6 [&_code]:border-blue-200 dark:[&_code]:border-blue-900;
-}
-
-/* see https://ui.shadcn.com/docs/installation */
-article .admonition.success {
-	@apply border-emerald-600 bg-emerald-100 dark:border-emerald-400 dark:bg-emerald-900 [&_code]:border-emerald-200 dark:[&_code]:border-emerald-800;
-}
-
-article .admonition ul {
-	@apply my-1;
-}
-
-/* remove border in code blocks */
-article .admonition pre code {
-	@apply border-none;
+article .admonition + details:not(.doc details) {
+	@apply mt-3;
 }

@@ -1,10 +1,12 @@
 icon: null
 show_title: true
+show_version: true
 hide_source_files: false
 show_stargazers: true
 pygments_style:
-  light: shadcn-light
-  dark: github-dark
+  light: wsu-light
+  dark: wsu-dark
+home: false
 topbar_sections: false
 topbar_links: null
 katex_options: null
@@ -13,3 +15,8 @@ accent: null
 static_templates:
   - 404.html
 llmstxt: false
+lab:
+  name: WSU Carbon Lab
+  institution: Washington State University
+  url: https://labs.wsu.edu/carbon/
+  github: https://github.com/WSU-Carbon-Lab

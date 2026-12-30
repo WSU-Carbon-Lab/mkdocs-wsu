@@ -1,0 +1,5 @@
+<ul>
+    {% for item in chapters if item is not sameas chapter and item|first_page %}
+    <li><a href="{{ (item|first_page).url | url }}">{{ item.title }}</a></li>
+    {% endfor %}
+</ul>

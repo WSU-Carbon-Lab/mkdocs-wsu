@@ -2,6 +2,9 @@
 
 {% if config.theme.topbar_sections %}
 {% set current = nav|active_section|attr('children') %}
+{% elif chapters %}
+{# only the current chapter: the landing page has them all #}
+{% set current = nav|selectattr("is_page")|list + (chapter.children if chapter else []) %}
 {% else %}
 {% set current = nav %}
 {% endif %}
@@ -11,11 +14,12 @@
 {% set current = nav|selectattr("is_page") %}
 {% endif %}
 
-{% set pages = current|selectattr("is_page")|sort(attribute="meta.order") %}
+{% set several_chapters = chapters and chapters|length > 1 and not config.theme.topbar_sections %}
+{% set pages = (nav if several_chapters else current)|selectattr("is_page")|sort(attribute="meta.order") %}
 {% set sections = current|rejectattr("is_page")|list %}
 
 {% if pages|length > 0 %}
-<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2 pt-6">
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2 pt-9">
     <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
         <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
             {% for p in pages %}
@@ -29,11 +33,15 @@
 </div>
 {% endif %}
 
+{% if several_chapters %}
+{% include "templates/partials/sidebar_chapter.html" %}
+{% endif %}
+
 {% for section in sections %}
 {% if section.children %}
 <div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
     <div data-slot="sidebar-group-label" data-sidebar="group-label"
-        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        class="flex min-h-8 shrink-0 items-center py-1 leading-snug rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
         {{ section.title }}</div>
     <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
         <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
@@ -53,5 +61,5 @@
 
 {% endif %}
 <div
-    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+    class="sticky -bottom-1 z-10 h-16 shrink-0 pointer-events-none bg-gradient-to-t from-background to-transparent">
 </div>

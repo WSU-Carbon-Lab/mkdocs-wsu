@@ -1,4 +1,4 @@
-<a href="{{ config.repo_url }}" class="button ghost">
+<a href="{{ config.repo_url }}" class="button ghost" aria-label="{{ _('Source code') }}">
     {% include "templates/icons/github.svg" %}
     {% if config and config.theme.show_stargazers %}
     <span id="stargazers" class="text-muted-foreground w-fit text-xs tabular-nums" onload="fetchStargazers()">

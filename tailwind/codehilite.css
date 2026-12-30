@@ -33,7 +33,7 @@ article table.codehilitetable pre {
 }
 
 article .codehilite {
-	@apply rounded-xl relative mt-4;
+	@apply rounded-xl relative mt-6 border border-border overflow-hidden;
 }
 
 article .codehilite pre {
@@ -42,4 +42,9 @@ article .codehilite pre {
 
 article .codehilite code a {
 	@apply no-underline cursor-text;
+}
+
+/* long lines scroll below the copy button */
+article .codehilite > button {
+	background-color: inherit;
 }

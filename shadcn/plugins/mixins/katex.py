@@ -12,6 +12,11 @@ from shadcn.plugins.mixins.base import Mixin
 
 logger = get_plugin_logger("mixins/katex")
 
+# units such as `Å$^{-1}$`: the exponent must stay next to what it applies to
+EXPONENT_PATTERN = re.compile(
+    r"([^\s<>]+)(<span class=\"arithmatex\">\\\([\^_].*?\\\)</span>)"
+)
+
 LABEL_PATTERN = re.compile(r"\\label[{]([a-zA-Z0-9:._-]+)[}]")
 
 
@@ -32,7 +37,7 @@ class KatexMixin(Mixin):
         if "pymdownx.arithmatex" in config.markdown_extensions:
             self.katex_mixin_activated = True
             self.katex_mixin_use_links = (
-                config.theme.get("katex_options", {}).get(
+                (config.theme.get("katex_options") or {}).get(
                     "trust", None
                 )  # trust could be boolean or function
                 is not None
@@ -113,3 +118,16 @@ class KatexMixin(Mixin):
             files=files,
             config=config,
         )
+
+    def on_page_content(
+        self,
+        html: str,
+        page: Page,
+        config: MkDocsConfig,
+        files: Files,
+    ) -> str:
+        if self.katex_mixin_activated:
+            html = EXPONENT_PATTERN.sub(
+                r'<span class="math-unit">\1\2</span>', html
+            )
+        return super().on_page_content(html, page, config, files)

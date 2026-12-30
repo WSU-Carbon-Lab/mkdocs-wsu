@@ -1,0 +1,16 @@
+{% if item.children %}
+<li>
+    <span>{{ item.title }}</span>
+    <ul>
+        {% for item in item.children %}
+        {% include "templates/partials/mobile_nav_item.html" %}
+        {% endfor %}
+    </ul>
+</li>
+{% else %}
+<li>
+    <a href="{{ item.url | url }}" {% if item.active %}aria-current="page"{% endif %}>
+        {%- if item.meta and item.meta.sidebar_title %}{{ item.meta.sidebar_title }}{% else %}{{ item.title }}{% endif -%}
+    </a>
+</li>
+{% endif %}

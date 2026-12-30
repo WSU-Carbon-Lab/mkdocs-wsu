@@ -1,0 +1,6 @@
+{# always in sight, however long the current chapter is #}
+<nav class="other-chapters" aria-label="{{ _('Chapters') }}">
+    {% for item in other_chapters %}
+    <a href="{{ item.target.url | url }}"><small>{{ _(item.label) }}</small> {{ item.title }}</a>
+    {% endfor %}
+</nav>

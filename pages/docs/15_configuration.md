@@ -10,14 +10,16 @@ The theme configuration is roughly the contract with the users. When it changes,
 # mkdocs.yml
 site_name: "awesome-project"
 theme:
-  name: shadcn
-  show_title: true # show the title in the top bar
+  name: wsu
+  show_title: true # show the title in the top bar
+  show_version: true # show the version of the package in the top bar
   show_stargazers: true # show the stargazers in the top bar
   hide_source_files: false # excludes markdown source files in output site and remove copy page button
   pygments_style: # default styles 
-        light: shadcn-light
-        dark: github-dark
-  icon: heroicons:rocket-launch # use the shadcn svg if not defined
+    light: wsu-light
+    dark: wsu-dark
+  icon: heroicons:rocket-launch # use the WSU logo if not defined
+  home: false
   topbar_sections: false 
   topbar_links: # optional
     English: /en/
@@ -28,12 +30,21 @@ theme:
       "\\dx": "\\mathrm{d}x"
   show_datetime: false 
   accent: "oklch(64.5% 0.246 16.439)" 
-  llmstxt: false # NEW!
+  llmstxt: false
+  lab: # shown in the footer
+    name: WSU Carbon Lab
+    institution: Washington State University
+    url: https://labs.wsu.edu/carbon/
+    github: https://github.com/WSU-Carbon-Lab
 ```
 
 ### `show_title: bool` 
 
 If `false`, only the icon will be visible in the top bar (left-side). Default to `true`.
+
+### `show_version: bool`
+
+If `false`, hides the version besides the title. It is read from `pyproject.toml` and only shown for packages, see [Python projects](./12_python_projects.md#project-metadata). Default to `true`.
 
 ### `show_stargazers: bool`
 
@@ -61,7 +72,7 @@ function updatePygmentsStyle(event) {
     prevValue = style;
 }
 </script>
-<select id="pygments-select" onchange="updatePygmentsStyle(event)">
+<select id="pygments-select" aria-label="Pygments style" onchange="updatePygmentsStyle(event)">
 <option value="a11y-dark">a11y-dark</option>
 <option value="a11y-high-contrast-dark">a11y-high-contrast-dark</option>
 <option value="a11y-high-contrast-light">a11y-high-contrast-light</option>
@@ -147,12 +158,41 @@ for num in fibonacci(10):
 
 ### `icon: str`
 
-Sets the top-left icon. If not defined (or null), the default shadcn icon is used. You can provide:
+Sets the top-left icon. If not defined (or null), the WSU logo is used. You can provide:
 
 - an URL (like `https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png`)
 - a path to a local image (relative to the `docs_dir` directory, like `assets/logo.svg`)
 - an [iconify class](https://icon-sets.iconify.design/) (like `heroicons:bolt`).
 
+
+### `home: bool | dict`
+
+`false` by default. If `true`, `index.md` becomes a landing page, without sidebar. Its title and its first paragraph open the page, then come the contents of the site, then the rest of its text. A reader who comes back gets a button to the last page they opened (it is stored in their browser only).
+
+```yaml
+theme:
+  name: wsu
+  home:
+    figure: sphere # optional, the scattering curve of a sphere to play with
+    chapters: # optional, what the card of each chapter says (see below)
+      SAXS Modeling: Model and fit the scattering of simple shapes.
+```
+
+It also adds **chapters**, a level above the sections. The landing page has a card for each of them, while the sidebar only shows the one being read, with links to the previous and next ones. Without a text in `home.chapters`, a card shows the `summary` of the first page of its chapter, if any. A site has chapters as soon as a top level section contains other sections:
+
+```yaml
+nav:
+  - Home: index.md
+  - SAXS Modeling: # chapter
+    - "Section 1: Setup": # section
+      - Overview: setup/index.md
+      - Installing uv: setup/uv.md
+  - Reflectivity:
+    - "Section 1: Theory":
+      - Overview: reflectivity/index.md
+```
+
+The files do not have to move: only `nav` sets the chapters, so the URLs stay the same.
 
 ### `topbar_sections: bool`
 
@@ -194,8 +234,20 @@ If you want to disable it for a specific page, you can set `show_datetime: false
 ### `accent: str`
 
 Defines an accent color. Currently it is only used for ["new" badges](./20_pages.md#extra).
-If not defined, the default shadcn color used (tailwind [blue-500](https://tailwindcss.com/docs/colors)).
+If not defined, WSU crimson is used.
 
 ### `llmstxt: bool`
 
 Generates a `llms.txt` file (following [`v2` proposal](https://llmstxt.org/)) at the root of the project. It aims to help agent to use your documentation.
+
+### `lab: dict`
+
+The group that maintains the project, shown in the footer. Default to the WSU Carbon Lab. All the keys but `name` are optional. Set `lab: null` to remove it.
+
+```yaml
+lab:
+  name: Another lab
+  institution: Washington State University
+  url: https://example.wsu.edu
+  github: https://github.com/another-lab
+```

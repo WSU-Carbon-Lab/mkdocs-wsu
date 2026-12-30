@@ -1,0 +1,10 @@
+{# drawn by js/sphere.js #}
+<figure id="sphere-figure">
+    <svg role="img" aria-label="{{ _('X-ray scattering intensity of a sphere against the scattering vector q, on log-log axes') }}"></svg>
+    <figcaption>
+        <label for="sphere-radius">{{ _("Sphere radius") }}</label>
+        <input id="sphere-radius" type="range" min="20" max="150" value="50">
+        <output for="sphere-radius">50 Å</output>
+        <p>{{ _("Drag it: a bigger sphere moves the curve to smaller q.") }}</p>
+    </figcaption>
+</figure>

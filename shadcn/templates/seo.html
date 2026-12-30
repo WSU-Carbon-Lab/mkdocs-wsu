@@ -1,9 +1,9 @@
 {% block seo %}
 
-{% if page.meta.title %}
-<title>{{ page.meta.title }}</title>
-{% elif page.title %}
-<title>{{ page.title }}</title>
+{% set heading %}{% include "templates/partials/page_heading.html" %}{% endset %}
+{% set heading = heading | striptags | e %}
+{% if heading and heading != config.site_name %}
+<title>{{ heading }} - {{ config.site_name }}</title>
 {% else %}
 <title>{{ config.site_name }}</title>
 {% endif %}

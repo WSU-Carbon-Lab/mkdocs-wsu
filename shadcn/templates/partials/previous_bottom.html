@@ -1,4 +1,11 @@
-<a class="button secondary" href="{{ page.previous_page.url | url }}">
-    {% include "templates/icons/tabler_icon_arrow_left.svg" %}
-    <span class="max-[500px]:hidden truncate">{{ page.previous_page.title }}</span>
+{% with target = page.previous_page %}
+{# name the chapter when it changes, otherwise the section #}
+{% set section = target.parent %}
+{% if chapters and chapters|length > 1 and target.ancestors|last != page.ancestors|last %}
+{% set section = target.ancestors|last %}
+{% endif %}
+<a class="page-link previous" rel="prev" href="{{ target.url | url }}">
+    <small>{{ _("Previous") }}{% if section and section != page.parent %}, {{ section.title }}{% endif %}</small>
+    {{ target.title }}
 </a>
+{% endwith %}

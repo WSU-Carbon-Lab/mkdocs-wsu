@@ -1,0 +1,65 @@
+{# landing page, see the `home` option. Its text is the content of index.md #}
+<article id="home">
+    <div class="home-hero{% if home.figure %} has-figure{% endif %}">
+        <div>
+            <h1>{% include "templates/partials/page_heading.html" %}</h1>
+            {% if home.lead %}<p class="home-lead">{{ home.lead }}</p>{% endif %}
+            {% set first = (home.cards or home.rows)|first %}
+            {% if first %}
+            <p class="home-actions">
+                {# js/home.js shows it to the readers who come back #}
+                <a id="home-continue" class="button primary" hidden>{{ _("Continue with") }} </a>
+                <a id="home-start" class="button primary" href="{{ first.target.url | url }}">{{ _("Start with") }} {{ first.title or first.item.title }}</a>
+            </p>
+            {% endif %}
+        </div>
+        {% if home.figure == "sphere" %}
+        {% include "templates/partials/sphere_figure.html" %}
+        {% endif %}
+    </div>
+
+    {% if home.cards %}
+    <ul class="home-cards">
+        {% for card in home.cards %}
+        <li>
+            <h2><a href="{{ card.target.url | url }}">{{ card.title }}</a></h2>
+            {% if card.summary %}<p>{{ card.summary }}</p>{% endif %}
+            <p class="home-card-size">
+                {{ card.size }} {{ _("pages") if card.size > 1 else _("page") }}
+                {% include "templates/icons/tabler_icon_arrow_right.svg" %}
+            </p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if home.rows %}
+    <ul class="home-contents">
+        {% for row in home.rows %}
+        <li>
+            <a class="home-section" href="{{ row.target.url | url }}">{{ row.item.title }}</a>
+            {% if row.pages %}
+            <ul>
+                {% for item in row.pages %}
+                <li><a href="{{ item.url | url }}">{{ (item.meta or {}).sidebar_title or item.title }}</a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if home.body | trim %}
+    <div class="typography">
+        {{ home.body }}
+    </div>
+    {% endif %}
+
+    {# the pages a reader may come back to #}
+    <template id="home-pages">
+        {% for item in home.pages if item is not sameas page %}
+        <a href="{{ item.url | url }}">{{ (item.meta or {}).sidebar_title or item.title }}</a>
+        {% endfor %}
+    </template>
+</article>
