@@ -1,9 +1,10 @@
 [project]
-name = "mkdocs-shadcn"
-version = "0.13.0"
-description = "Documentation that also shines"
+name = "mkdocs-wsu"
+version = "0.1.0"
+description = "MkDocs theme of the WSU Carbon Lab, for Python projects and courses"
 authors = [
     { name = "Alban Siffer", email = "31479857+asiffer@users.noreply.github.com" },
+    { name = "WSU Carbon Lab" },
 ]
 readme = "README.md"
 requires-python = ">=3.8"
@@ -12,7 +13,14 @@ dependencies = [
     "bottle>=0.13.2",
     "pymdown-extensions>=10.14.3",
     "gitpython>=3.1.45",
+    "pygments>=2.17",
+    "tomli>=2.0.1; python_version < '3.11'",
 ]
+
+[project.urls]
+Repository = "https://github.com/WSU-Carbon-Lab/mkdocs-wsu"
+Documentation = "https://wsu-carbon-lab.github.io/mkdocs-wsu"
+Issues = "https://github.com/WSU-Carbon-Lab/mkdocs-wsu/issues"
 
 [dependency-groups]
 dev = [
@@ -42,9 +50,14 @@ dev = [
 properdocs = ["properdocs >= 1.6.7; python_version >= '3.9'"]
 
 [project.entry-points."mkdocs.themes"]
+wsu = "shadcn"
 shadcn = "shadcn"
 
+# MkDocs looks for `search` under the name of the current theme first
 [project.entry-points."mkdocs.plugins"]
+"wsu/search" = "shadcn.plugins.search:SearchPlugin"
+"wsu/excalidraw" = "shadcn.plugins.excalidraw:ExcalidrawPlugin"
+"wsu/autonumber" = "shadcn.plugins.autonumber:AutoNumberPlugin"
 "shadcn/search" = "shadcn.plugins.search:SearchPlugin"
 "shadcn/excalidraw" = "shadcn.plugins.excalidraw:ExcalidrawPlugin"
 "shadcn/autonumber" = "shadcn.plugins.autonumber:AutoNumberPlugin"

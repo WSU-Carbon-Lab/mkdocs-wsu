@@ -15,7 +15,7 @@ article table tr {
 }
 
 article table thead tr th {
-	@apply text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:pr-0 *:[[role=checkbox]]:translate-y-0.5;
+	@apply text-foreground px-3 py-2.5 text-left align-bottom font-semibold has-[[role=checkbox]]:pr-0 *:[[role=checkbox]]:translate-y-0.5;
 }
 
 article table tbody {
@@ -23,7 +23,12 @@ article table tbody {
 }
 
 article table tbody tr td {
-	@apply p-2 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0 *:[[role=checkbox]]:translate-y-0.5;
+	@apply px-3 py-2.5 align-top has-[[role=checkbox]]:pr-0 *:[[role=checkbox]]:translate-y-0.5;
+}
+
+/* names are easier to read in one piece, long ones make the table scroll */
+article table td > code:only-child {
+	@apply whitespace-nowrap;
 }
 
 article .table-wrapper {

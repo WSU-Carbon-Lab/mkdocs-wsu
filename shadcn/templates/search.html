@@ -1,9 +1,13 @@
 <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
     {% include "templates/partials/search_button.html" %}
 </div>
+<button onclick="onSearchBarClick(event)" class="ghost icon md:hidden" type="button" aria-haspopup="dialog"
+    aria-controls="search-dialog" title="{{ _('Search documentation') }}">
+    {% include "templates/icons/search.svg" %}
+</button>
 <dialog id="search-dialog" onclick="onSearchDialogClick(event)"
     class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
-    <div class="w-lg gap-4">
+    <div class="w-[min(32rem,calc(100vw-2rem))] gap-4">
         <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
             <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
                 {% include "templates/icons/search.svg" %}

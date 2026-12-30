@@ -17,9 +17,6 @@ concurrency: pages-build-and-deploy
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Running this action on a fork will likely fail anyway
-    # unless the forked repo also has access to material for mkdocs insiders
-    if: github.event.repository.fork == false
 
     env:
       # Configure a constant location for the uv cache

@@ -10,7 +10,7 @@ extra_css:
     - css/custom.css
 ```
 
-This css is **not tailwind related**. It means that you do not have to know tailwind but also that any tailwind class or utility won't be understood. It is **bare css**. However you could use the variables set by either [tailwind](https://tailwindcss.com/docs/theme) of the [shadcn configuration](https://github.com/asiffer/mkdocs-shadcn/blob/master/tailwind/shadcn.css).
+This css is **not tailwind related**. It means that you do not have to know tailwind but also that any tailwind class or utility won't be understood. It is **bare css**. However you could use the variables set by either [tailwind](https://tailwindcss.com/docs/theme) of the [theme](https://github.com/WSU-Carbon-Lab/mkdocs-wsu/blob/master/tailwind/wsu.css).
 
 !!! important "Note"
     Nothing prevent you from using a css tool to generate that custom css.
@@ -24,7 +24,7 @@ Tailwind defines [4 layers](https://tailwindcss.com/docs/preflight#disabling-pre
 @layer theme, base, components, utilities;
 ```
 
-While tailwind populates some presets in some of these layers, `mkdocs-shadcn` use `base` and `theme` to define the theme.
+While tailwind populates some presets in some of these layers, `mkdocs-wsu` use `base` and `theme` to define the theme.
 
 To override the theme, you should then use upper level layers like `components`. For instance, if you want to justify text on pages, you can write it as follows:
 
@@ -38,7 +38,7 @@ To override the theme, you should then use upper level layers like `components`.
 ```
 
 !!! warning "Important"
-    If your style does not override the theme style, it is probably due to a **selector specificity issue**, i.e. the theme selector is probably more specific than yours. You can find it in your browsr inspector or directly in the [tailwind definitions of the repo](https://github.com/asiffer/mkdocs-shadcn/tree/master/tailwind) and align your css rule to it.
+    If your style does not override the theme style, it is probably due to a **selector specificity issue**, i.e. the theme selector is probably more specific than yours. You can find it in your browsr inspector or directly in the [tailwind definitions of the repo](https://github.com/WSU-Carbon-Lab/mkdocs-wsu/tree/master/tailwind) and align your css rule to it.
 
 
 ## Theme configuration
@@ -47,9 +47,9 @@ Obvioulsy there are also some [theme options](./15_configuration.md) you can con
 
 ## Templates
 
-`mkdocs-shadcn` tries to follow the spirit of `MkDocs` that allows theme templates to be overriden by users. 
+`mkdocs-wsu` tries to follow the spirit of `MkDocs` that allows theme templates to be overriden by users. 
 
-All the templates are located in [`shadcn/templates`](https://github.com/asiffer/mkdocs-shadcn/tree/master/shadcn/templates). Currently they are organized as follows:
+All the templates are located in [`shadcn/templates`](https://github.com/WSU-Carbon-Lab/mkdocs-wsu/tree/master/shadcn/templates). Currently they are organized as follows:
 
 | Location    | Description                           |
 | ----------- | ------------------------------------- |

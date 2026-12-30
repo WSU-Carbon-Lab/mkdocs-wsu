@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import urllib.parse
 import urllib.request
 from functools import lru_cache
@@ -13,6 +14,13 @@ from mkdocs.structure.nav import Navigation, Section
 from mkdocs.structure.pages import Page
 
 logger = get_plugin_logger("filters")
+
+H1_PATTERN = re.compile(r"<h1[^>]*>(.*?)</h1>", re.DOTALL)
+HEADERLINK_PATTERN = re.compile(
+    r"<a [^>]*class=\"headerlink[^>]*>.*?</a>", re.DOTALL
+)
+# "X-ray", "q-vector": breaking a line after the only letter reads badly
+LETTER_HYPHEN_PATTERN = re.compile(r"(<[^>]*>)|\b(\w-\w+)")
 
 
 @lru_cache
@@ -119,3 +127,27 @@ def read_file(path: str, config: MkDocsConfig) -> str:
 def is_svg(path: str) -> bool:
     """Check if a path points to an SVG file, based on extension"""
     return Path(path).suffix.lower() == ".svg"
+
+
+def keep_letter_hyphens(html: str) -> str:
+    """Prevent line breaks within words like X-ray"""
+    return LETTER_HYPHEN_PATTERN.sub(
+        lambda m: m[1] or f'<span class="whitespace-nowrap">{m[2]}</span>',
+        html,
+    )
+
+
+def page_heading(page: Page) -> str:
+    """Return the page heading as HTML.
+
+    The heading written in the page wins over the navigation title, which is
+    often shortened ("Home", "Overview") to fit in the sidebar.
+    """
+    if page.meta.get("title"):
+        return str(page.meta["title"])
+    match = H1_PATTERN.search(page.content or "")
+    if match:
+        heading = HEADERLINK_PATTERN.sub("", match.group(1)).strip()
+        if heading:
+            return keep_letter_hyphens(heading)
+    return str(page.title or "")

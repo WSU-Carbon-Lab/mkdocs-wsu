@@ -1,13 +1,62 @@
-<footer view-transition-name="footer"
-    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
-    <div class="container-wrapper px-4 xl:px-6">
-        <div class="flex h-(--footer-height) items-center justify-between">
-            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
-                {% if config.site_author %}
-                {{ _("Built by") }}<!-- --> {{ config.site_author | parse_author}} &mdash;
-                {% endif %}
-                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> {{ _("provided by") }}
-                <a href="https://github.com/asiffer">@asiffer</a>
+{% set project = config.extra.project or {} %}
+{% set lab = config.theme.lab %}
+<footer view-transition-name="footer" class="mt-16">
+    {# one curve is enough #}
+    {% if not (home and home.figure) %}
+    {% include "templates/partials/scattering_curve.html" %}
+    {% endif %}
+    <div class="site-footer{% if home and home.figure %} border-t border-border{% endif %}">
+        <div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 pt-8 pb-10">
+            <div class="flex flex-col justify-between gap-8 sm:flex-row">
+                <div class="flex max-w-md items-start gap-4">
+                    <span class="mt-1 shrink-0 text-(--logo)">
+                        {% with override_class="size-8" %}
+                        {% include "templates/icon.html" %}
+                        {% endwith %}
+                    </span>
+                    <div class="flex flex-col gap-1">
+                        <span class="font-display text-foreground text-xl leading-tight font-medium">{{ config.site_name }}</span>
+                        {% if project.is_package and project.version %}
+                        <span>
+                            {{ _("Version") }} {{ project.version }}{% if project.requires_python %}, Python {{ project.requires_python }}{% endif %}
+                        </span>
+                        {% endif %}
+                        {% if lab and lab.name %}
+                        <span>
+                            {% if lab.url %}<a href="{{ lab.url }}">{{ lab.name }}</a>{% else %}{{ lab.name }}{% endif %}{% if lab.institution %}, {{ lab.institution }}{% endif %}
+                        </span>
+                        {% endif %}
+                        {% if config.site_author %}
+                        <span>{{ _("Built by") }} {{ config.site_author | parse_author }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <nav aria-label="{{ _('Links') }}">
+                    <ul class="flex flex-wrap gap-x-6 gap-y-2 sm:flex-col sm:items-end">
+                        {% set seen = namespace(urls=[]) %}
+                        {% if config.repo_url %}
+                        {% set seen.urls = [config.repo_url.rstrip("/") | lower] %}
+                        <li><a href="{{ config.repo_url }}">{{ _("Source code") }}</a></li>
+                        {% endif %}
+                        {% for label, href in (project.urls or {}).items() %}
+                        {% if (href.rstrip("/") | lower) not in seen.urls %}
+                        {% set seen.urls = seen.urls + [href.rstrip("/") | lower] %}
+                        <li><a href="{{ href }}">{{ label }}</a></li>
+                        {% endif %}
+                        {% endfor %}
+                        {% if lab and lab.github %}
+                        <li><a href="{{ lab.github }}">{{ lab.name }} {{ _("on GitHub") }}</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+            <div class="flex flex-col justify-between gap-2 text-xs sm:flex-row">
+                <span>{{ config.copyright or "" }}</span>
+                <span>
+                    {{ _("Theme based on") }}
+                    <a class="underline" href="https://github.com/asiffer/mkdocs-shadcn">mkdocs-shadcn</a>
+                    {{ _("by") }} <a class="underline" href="https://github.com/asiffer">@asiffer</a>
+                </span>
             </div>
         </div>
     </div>

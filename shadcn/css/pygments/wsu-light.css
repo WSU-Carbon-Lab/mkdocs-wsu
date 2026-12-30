@@ -1,0 +1,147 @@
+/* wsu-light: syntax colors of the WSU theme, all above 4.5:1 on their background */
+pre { line-height: 150%; }
+td.linenos .normal, span.linenos { color: var(--color-code-number); background-color: transparent; padding: 0 5px; }
+td.linenos .special, span.linenos.special { color: var(--color-code-foreground); background-color: var(--color-code-highlight); padding: 0 5px; }
+.codehilite { background: var(--color-code); color: var(--color-code-foreground); }
+.codehilite .hll { background-color: var(--color-code-highlight); display: block; }
+.codehilite .ge { font-style: italic; }
+.codehilite .gs { font-weight: 600; }
+.codehilite .c,
+.codehilite .ch,
+.codehilite .cm,
+.codehilite .cp,
+.codehilite .cpf,
+.codehilite .c1,
+.codehilite .cs { color: #6a6a6a; font-style: italic } /* comment */
+.codehilite .k,
+.codehilite .kd,
+.codehilite .kn,
+.codehilite .kp,
+.codehilite .kr,
+.codehilite .kt,
+.codehilite .ow { color: #a60f2d } /* keyword */
+.codehilite .kc,
+.codehilite .m,
+.codehilite .mb,
+.codehilite .mf,
+.codehilite .mh,
+.codehilite .mi,
+.codehilite .mo,
+.codehilite .il,
+.codehilite .no { color: #1d5fa6 } /* constant */
+.codehilite .s,
+.codehilite .sa,
+.codehilite .sb,
+.codehilite .sc,
+.codehilite .dl,
+.codehilite .s2,
+.codehilite .sh,
+.codehilite .si,
+.codehilite .sx,
+.codehilite .sr,
+.codehilite .s1,
+.codehilite .ss,
+.codehilite .ld,
+.codehilite .l { color: #2d6a3e } /* string */
+.codehilite .sd { color: #4f6b57 } /* doc */
+.codehilite .se { color: #8a4b08 } /* escape */
+.codehilite .nb,
+.codehilite .bp,
+.codehilite .ne,
+.codehilite .nd,
+.codehilite .vm,
+.codehilite .fm { color: #8a4b08 } /* builtin */
+.codehilite .na,
+.codehilite .nv,
+.codehilite .vc,
+.codehilite .vg,
+.codehilite .vi,
+.codehilite .nl,
+.codehilite .py,
+.codehilite .ni { color: #33475b } /* attr */
+.codehilite .nf,
+.codehilite .nc,
+.codehilite .nt,
+.codehilite .nn { color: #1a1a1a; font-weight: 600 } /* def */
+.codehilite .o,
+.codehilite .p,
+.codehilite .pm { color: #4d4d4d } /* op */
+.codehilite .err,
+.codehilite .gr,
+.codehilite .gd { color: #b3261e } /* error */
+.codehilite .gi { color: #2d6a3e } /* added */
+.codehilite .gh,
+.codehilite .gu { color: #1a1a1a; font-weight: 600 } /* heading */
+
+/* terminal sessions: always dark, prompts cannot be selected */
+.codehilite:is(.language-console, .language-pycon) { background: #262626; color: #ececec; --color-code-foreground: #ececec; }
+.codehilite:is(.language-console, .language-pycon) .c,
+.codehilite:is(.language-console, .language-pycon) .ch,
+.codehilite:is(.language-console, .language-pycon) .cm,
+.codehilite:is(.language-console, .language-pycon) .cp,
+.codehilite:is(.language-console, .language-pycon) .cpf,
+.codehilite:is(.language-console, .language-pycon) .c1,
+.codehilite:is(.language-console, .language-pycon) .cs { color: #9b9b9b; font-style: italic } /* comment */
+.codehilite:is(.language-console, .language-pycon) .k,
+.codehilite:is(.language-console, .language-pycon) .kd,
+.codehilite:is(.language-console, .language-pycon) .kn,
+.codehilite:is(.language-console, .language-pycon) .kp,
+.codehilite:is(.language-console, .language-pycon) .kr,
+.codehilite:is(.language-console, .language-pycon) .kt,
+.codehilite:is(.language-console, .language-pycon) .ow { color: #ff8c9a } /* keyword */
+.codehilite:is(.language-console, .language-pycon) .kc,
+.codehilite:is(.language-console, .language-pycon) .m,
+.codehilite:is(.language-console, .language-pycon) .mb,
+.codehilite:is(.language-console, .language-pycon) .mf,
+.codehilite:is(.language-console, .language-pycon) .mh,
+.codehilite:is(.language-console, .language-pycon) .mi,
+.codehilite:is(.language-console, .language-pycon) .mo,
+.codehilite:is(.language-console, .language-pycon) .il,
+.codehilite:is(.language-console, .language-pycon) .no { color: #ececec } /* constant */
+.codehilite:is(.language-console, .language-pycon) .s,
+.codehilite:is(.language-console, .language-pycon) .sa,
+.codehilite:is(.language-console, .language-pycon) .sb,
+.codehilite:is(.language-console, .language-pycon) .sc,
+.codehilite:is(.language-console, .language-pycon) .dl,
+.codehilite:is(.language-console, .language-pycon) .s2,
+.codehilite:is(.language-console, .language-pycon) .sh,
+.codehilite:is(.language-console, .language-pycon) .si,
+.codehilite:is(.language-console, .language-pycon) .sx,
+.codehilite:is(.language-console, .language-pycon) .sr,
+.codehilite:is(.language-console, .language-pycon) .s1,
+.codehilite:is(.language-console, .language-pycon) .ss,
+.codehilite:is(.language-console, .language-pycon) .ld,
+.codehilite:is(.language-console, .language-pycon) .l { color: #9ed3a4 } /* string */
+.codehilite:is(.language-console, .language-pycon) .sd { color: #a3bfa8 } /* doc */
+.codehilite:is(.language-console, .language-pycon) .se { color: #e8b878 } /* escape */
+.codehilite:is(.language-console, .language-pycon) .nb,
+.codehilite:is(.language-console, .language-pycon) .bp,
+.codehilite:is(.language-console, .language-pycon) .ne,
+.codehilite:is(.language-console, .language-pycon) .nd,
+.codehilite:is(.language-console, .language-pycon) .vm,
+.codehilite:is(.language-console, .language-pycon) .fm { color: #ececec } /* builtin */
+.codehilite:is(.language-console, .language-pycon) .na,
+.codehilite:is(.language-console, .language-pycon) .nv,
+.codehilite:is(.language-console, .language-pycon) .vc,
+.codehilite:is(.language-console, .language-pycon) .vg,
+.codehilite:is(.language-console, .language-pycon) .vi,
+.codehilite:is(.language-console, .language-pycon) .nl,
+.codehilite:is(.language-console, .language-pycon) .py,
+.codehilite:is(.language-console, .language-pycon) .ni { color: #ececec } /* attr */
+.codehilite:is(.language-console, .language-pycon) .nf,
+.codehilite:is(.language-console, .language-pycon) .nc,
+.codehilite:is(.language-console, .language-pycon) .nt,
+.codehilite:is(.language-console, .language-pycon) .nn { color: #ffffff; font-weight: 600 } /* def */
+.codehilite:is(.language-console, .language-pycon) .o,
+.codehilite:is(.language-console, .language-pycon) .p,
+.codehilite:is(.language-console, .language-pycon) .pm { color: #ececec } /* op */
+.codehilite:is(.language-console, .language-pycon) .err,
+.codehilite:is(.language-console, .language-pycon) .gr,
+.codehilite:is(.language-console, .language-pycon) .gd { color: #ff9a8a } /* error */
+.codehilite:is(.language-console, .language-pycon) .gi { color: #9ed3a4 } /* added */
+.codehilite:is(.language-console, .language-pycon) .gh,
+.codehilite:is(.language-console, .language-pycon) .gu { color: #ffffff; font-weight: 600 } /* heading */
+.codehilite:is(.language-console, .language-pycon) .gp { color: #ff8c9a; font-weight: 600; user-select: none; -webkit-user-select: none } /* prompt */
+.codehilite:is(.language-console, .language-pycon) .go { color: #b8b8b8 } /* output */
+.codehilite:is(.language-console, .language-pycon) button { color: #ececec }
+.codehilite:is(.language-console, .language-pycon) button:hover { color: #ffffff; background-color: #454545 }

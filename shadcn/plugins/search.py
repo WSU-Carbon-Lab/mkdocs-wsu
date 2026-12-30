@@ -15,12 +15,15 @@ from shadcn.filters import (
     iconify,
     is_http_url,
     is_svg,
+    page_heading,
     parse_author,
     read_file,
     setattribute,
 )
+from shadcn.plugins.mixins.code import CodeMixin
 from shadcn.plugins.mixins.dev import DevServerMixin
 from shadcn.plugins.mixins.git import GitTimestampsMixin
+from shadcn.plugins.mixins.home import HomeMixin
 from shadcn.plugins.mixins.i18n import I18nMixin
 from shadcn.plugins.mixins.katex import KatexMixin
 from shadcn.plugins.mixins.llmstxt import LlmstxtMixin
@@ -28,6 +31,7 @@ from shadcn.plugins.mixins.markdown import MarkdownMixin
 from shadcn.plugins.mixins.mkdocstrings import MkdocstringsMixin
 from shadcn.plugins.mixins.order import OrderMixin
 from shadcn.plugins.mixins.prefix import PrefixMixin
+from shadcn.plugins.mixins.project import ProjectMixin
 from shadcn.plugins.mixins.table import TableMixin
 
 
@@ -38,6 +42,9 @@ class SearchPlugin(
     DevServerMixin,
     OrderMixin,
     MkdocstringsMixin,
+    ProjectMixin,
+    HomeMixin,
+    CodeMixin,
     KatexMixin,
     TableMixin,
     MarkdownMixin,
@@ -66,6 +73,7 @@ class SearchPlugin(
         env.filters["parse_author"] = parse_author
         env.filters["active_section"] = active_section
         env.filters["first_page"] = first_page
+        env.filters["page_heading"] = page_heading
         env.filters["file_exists"] = partial(file_exists, config=config)
         env.filters["is_http_url"] = is_http_url
         env.filters["read_file"] = partial(read_file, config=config)

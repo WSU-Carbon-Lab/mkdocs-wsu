@@ -92,10 +92,18 @@ const onBottomSidebarDialogClick = (event) => {
 };
 
 const onMobileMenuButtonClick = (event) => {
-	event.currentTarget.dataset.state =
-		event.target.dataset.state === "open" ? "closed" : "open";
+	const button = event.currentTarget;
 	const dialog = document.getElementById("bottom-sidebar");
 	if (dialog) {
+		button.dataset.state = "open";
+		// covers every way to close it, notably the escape key
+		dialog.addEventListener(
+			"close",
+			() => {
+				button.dataset.state = "closed";
+			},
+			{ once: true },
+		);
 		dialog.showModal();
 	}
 };
@@ -155,11 +163,29 @@ const checkIcon = () => {
 	return svgElement;
 };
 
+// text of a code block, as it should be pasted: without the prompts and the
+// outputs of a terminal session, nor the blanks left by the code notes
+const codeText = (code) => {
+	const prompts = code.querySelectorAll(".gp");
+	const notes = code.querySelectorAll(".code-note");
+	if (prompts.length === 0 && notes.length === 0) {
+		return code.innerText;
+	}
+	const copy = code.cloneNode(true);
+	for (const el of copy.querySelectorAll(".gp, .go, .code-note")) {
+		el.remove();
+	}
+	const text = copy.textContent.replace(/[ \t]+$/gm, "");
+	return prompts.length === 0
+		? text
+		: `${text.replace(/\n{2,}/g, "\n").trim()}\n`;
+};
+
 const onCodeCopy = (event) => {
 	const button = event.target;
 	const code = button.parentElement.querySelector("code");
 	if (code) {
-		const text = code.innerText;
+		const text = codeText(code);
 		navigator.clipboard.writeText(text).then(
 			// change the inner icon of the button (inline svg)
 			() => {

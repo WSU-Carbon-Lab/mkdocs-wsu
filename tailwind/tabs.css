@@ -1,27 +1,103 @@
-article .tabbed-set {
-	@apply flex flex-row flex-wrap first-of-type:mt-6;
-}
-
 article .tabbed-set input[type="radio"] {
-	@apply hidden;
-}
-
-article .tabbed-set input[type="radio"]:checked + label {
-	@apply text-foreground border-b-primary;
+	@apply sr-only;
 }
 
 article .tabbed-set label {
-	@apply order-1 border-b-2 border-b-transparent font-semibold text-sm py-1 px-4 text-muted-foreground cursor-pointer transition-colors hover:text-foreground;
+	@apply border-b-2 border-b-transparent -mb-px font-medium text-sm py-2 px-4 text-muted-foreground cursor-pointer whitespace-nowrap transition-colors hover:text-foreground;
 }
 
-article .tabbed-set div.tabbed-content {
-	@apply hidden order-last basis-full border-t border-t-border pt-3 overflow-auto mt-0;
-}
-
-article .tabbed-content .codehilite {
+article .tabbed-set .codehilite:first-child {
 	@apply mt-0;
 }
 
-article .tabbed-set input[type="radio"]:checked + label + div.tabbed-content {
+/* pymdownx.blocks.tab and pymdownx.tabbed: labels between the contents */
+article .tabbed-set:not(.tabbed-alternate) {
+	@apply flex flex-row flex-wrap first-of-type:mt-6;
+}
+
+article .tabbed-set:not(.tabbed-alternate) > label {
+	@apply order-1;
+}
+
+article .tabbed-set:not(.tabbed-alternate) > input:checked + label {
+	@apply text-foreground border-b-primary;
+}
+
+article .tabbed-set:not(.tabbed-alternate) > .tabbed-content {
+	@apply hidden order-last basis-full border-t border-t-border pt-4 overflow-auto mt-0;
+}
+
+article
+	.tabbed-set:not(.tabbed-alternate)
+	> input:checked
+	+ label
+	+ .tabbed-content {
 	@apply block;
+}
+
+/* pymdownx.tabbed with `alternate_style`: labels grouped in a single row */
+article .tabbed-alternate {
+	@apply relative mt-6;
+}
+
+article .tabbed-alternate > .tabbed-labels {
+	@apply flex flex-nowrap overflow-x-auto overflow-y-hidden border-b border-b-border;
+	scrollbar-width: none;
+}
+
+article .tabbed-alternate > .tabbed-content {
+	@apply block pt-4;
+}
+
+article .tabbed-alternate > .tabbed-content > .tabbed-block {
+	@apply hidden;
+}
+
+article .tabbed-alternate > .tabbed-content > .tabbed-block > :first-child {
+	@apply mt-0;
+}
+
+article .tabbed-alternate > input:nth-child(1):checked ~ .tabbed-content > .tabbed-block:nth-child(1),
+article .tabbed-alternate > input:nth-child(2):checked ~ .tabbed-content > .tabbed-block:nth-child(2),
+article .tabbed-alternate > input:nth-child(3):checked ~ .tabbed-content > .tabbed-block:nth-child(3),
+article .tabbed-alternate > input:nth-child(4):checked ~ .tabbed-content > .tabbed-block:nth-child(4),
+article .tabbed-alternate > input:nth-child(5):checked ~ .tabbed-content > .tabbed-block:nth-child(5),
+article .tabbed-alternate > input:nth-child(6):checked ~ .tabbed-content > .tabbed-block:nth-child(6),
+article .tabbed-alternate > input:nth-child(7):checked ~ .tabbed-content > .tabbed-block:nth-child(7),
+article .tabbed-alternate > input:nth-child(8):checked ~ .tabbed-content > .tabbed-block:nth-child(8),
+article .tabbed-alternate > input:nth-child(9):checked ~ .tabbed-content > .tabbed-block:nth-child(9),
+article .tabbed-alternate > input:nth-child(10):checked ~ .tabbed-content > .tabbed-block:nth-child(10),
+article .tabbed-alternate > input:nth-child(11):checked ~ .tabbed-content > .tabbed-block:nth-child(11),
+article .tabbed-alternate > input:nth-child(12):checked ~ .tabbed-content > .tabbed-block:nth-child(12) {
+	@apply block;
+}
+
+article .tabbed-alternate > input:nth-child(1):checked ~ .tabbed-labels > label:nth-child(1),
+article .tabbed-alternate > input:nth-child(2):checked ~ .tabbed-labels > label:nth-child(2),
+article .tabbed-alternate > input:nth-child(3):checked ~ .tabbed-labels > label:nth-child(3),
+article .tabbed-alternate > input:nth-child(4):checked ~ .tabbed-labels > label:nth-child(4),
+article .tabbed-alternate > input:nth-child(5):checked ~ .tabbed-labels > label:nth-child(5),
+article .tabbed-alternate > input:nth-child(6):checked ~ .tabbed-labels > label:nth-child(6),
+article .tabbed-alternate > input:nth-child(7):checked ~ .tabbed-labels > label:nth-child(7),
+article .tabbed-alternate > input:nth-child(8):checked ~ .tabbed-labels > label:nth-child(8),
+article .tabbed-alternate > input:nth-child(9):checked ~ .tabbed-labels > label:nth-child(9),
+article .tabbed-alternate > input:nth-child(10):checked ~ .tabbed-labels > label:nth-child(10),
+article .tabbed-alternate > input:nth-child(11):checked ~ .tabbed-labels > label:nth-child(11),
+article .tabbed-alternate > input:nth-child(12):checked ~ .tabbed-labels > label:nth-child(12) {
+	@apply text-foreground border-b-primary;
+}
+
+article .tabbed-alternate > input:nth-child(1):focus-visible ~ .tabbed-labels > label:nth-child(1),
+article .tabbed-alternate > input:nth-child(2):focus-visible ~ .tabbed-labels > label:nth-child(2),
+article .tabbed-alternate > input:nth-child(3):focus-visible ~ .tabbed-labels > label:nth-child(3),
+article .tabbed-alternate > input:nth-child(4):focus-visible ~ .tabbed-labels > label:nth-child(4),
+article .tabbed-alternate > input:nth-child(5):focus-visible ~ .tabbed-labels > label:nth-child(5),
+article .tabbed-alternate > input:nth-child(6):focus-visible ~ .tabbed-labels > label:nth-child(6),
+article .tabbed-alternate > input:nth-child(7):focus-visible ~ .tabbed-labels > label:nth-child(7),
+article .tabbed-alternate > input:nth-child(8):focus-visible ~ .tabbed-labels > label:nth-child(8),
+article .tabbed-alternate > input:nth-child(9):focus-visible ~ .tabbed-labels > label:nth-child(9),
+article .tabbed-alternate > input:nth-child(10):focus-visible ~ .tabbed-labels > label:nth-child(10),
+article .tabbed-alternate > input:nth-child(11):focus-visible ~ .tabbed-labels > label:nth-child(11),
+article .tabbed-alternate > input:nth-child(12):focus-visible ~ .tabbed-labels > label:nth-child(12) {
+	@apply outline-2 -outline-offset-2 outline-ring;
 }

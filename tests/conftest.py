@@ -5,7 +5,11 @@ import os
 import re
 import subprocess
 import threading
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import (
+    HTTPServer,
+    SimpleHTTPRequestHandler,
+    ThreadingHTTPServer,
+)
 from pathlib import Path
 from random import randbytes, randint
 from socketserver import BaseRequestHandler
@@ -102,6 +106,12 @@ def _uv_run(
     return _run(["uv", "run"] + args, cwd=cwd, check=check, **kwargs)
 
 
+class Server(ThreadingHTTPServer):
+    # browsers open many connections at once, the default backlog is 5
+    request_queue_size = 128
+    daemon_threads = True
+
+
 class Handler(Protocol):
     def __call__(
         self, request: Any, client_address: Any, server: HTTPServer, /
@@ -123,7 +133,7 @@ def http_server(
     host: str = HOST,
     port: int = PORT,
 ) -> HTTPServer:
-    server = HTTPServer((host, port), handler)
+    server = Server((host, port), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     return server

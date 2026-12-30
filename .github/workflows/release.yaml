@@ -5,7 +5,7 @@ on:
     tags:
       - "*" # Push events to every tag not containing /
 
-name: Publish mkdocs-shadcn to PyPI
+name: Publish mkdocs-wsu to PyPI
 
 jobs:
   build:
@@ -28,7 +28,7 @@ jobs:
       - name: Store the distribution packages
         uses: actions/upload-artifact@v4
         with:
-          name: mkdocs-shadcn
+          name: mkdocs-wsu
           path: dist/
 
   publish:
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/mkdocs-shadcn # Replace <package-name> with your PyPI project name
+      url: https://pypi.org/p/mkdocs-wsu # Replace <package-name> with your PyPI project name
     permissions:
       id-token: write # IMPORTANT: mandatory for trusted publishing
 
@@ -46,7 +46,7 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: mkdocs-shadcn
+          name: mkdocs-wsu
           path: dist/
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
@@ -67,7 +67,7 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: mkdocs-shadcn
+          name: mkdocs-wsu
           path: dist/
       - name: Sign the dists with Sigstore
         uses: sigstore/gh-action-sigstore-python@v3.5.0

@@ -1,65 +1,57 @@
 ---
 title: Get started
-show_datetime: true
-extra_css:
-  - "css/pygments/all.css" # add scoped styles
-new: true
-summary: Setup an mkdocs project with shadcn theme
+summary: Add the theme to a project
 ---
 
 ## Install
 
-Add the package to your project.
-
-=== "pip"
-
-        :::bash
-        pip install mkdocs-shadcn
-
+The theme is installed from GitHub.
 
 === "uv"
 
         :::bash
-        uv add mkdocs-shadcn
-
-=== "poetry"
-
-        :::bash
-        poetry add mkdocs-shadcn
-
-If you want to use [`pymdown` extensions](https://facelessuser.github.io/pymdown-extensions/), you can also install the `pymdown-extensions` package:
+        uv add --dev "mkdocs-wsu @ git+https://github.com/WSU-Carbon-Lab/mkdocs-wsu"
 
 === "pip"
 
         :::bash
-        pip install pymdown-extensions
+        pip install "mkdocs-wsu @ git+https://github.com/WSU-Carbon-Lab/mkdocs-wsu"
 
+!!! warning "Do not install it next to mkdocs-shadcn"
+    Both packages provide the same `shadcn` Python module. Uninstall `mkdocs-shadcn` first if your project uses it.
 
-=== "uv"
+## Create the documentation
 
-        :::bash
-        uv add pymdown-extensions
-
-=== "poetry"
-
-        :::bash
-        poetry add pymdown-extensions
-
-
-!!! warning "Tip"
-    Don't forget to install `Pygments` to activate syntax highlighting.
-
-
-## No-brainer
-
-You can init your new python project using `uv` and embed `mkdocs` documentation as follows.
+From the root of your project:
 
 ```shell
-uv init myproject 
-cd myproject
-uv add --dev mkdocs mkdocs-shadcn pymdown-extensions Pygments
 uv run mkdocs new .
-echo -e "theme:\n  name: shadcn" >> mkdocs.yml
+```
+
+Then select the theme in `mkdocs.yml`:
+
+```yaml
+site_name: My project
+theme:
+  name: wsu
+```
+
+And open <http://127.0.0.1:8000> while you write:
+
+```shell
 uv run mkdocs serve --livereload
 ```
 
+## Migrate from mkdocs-rsoxs
+
+Change the name of the theme and remove the `rsoxs` plugin, which has no equivalent here: `search` does the work. The `extra.als_group` block becomes the [`lab`](./15_configuration.md#lab-dict) option of the theme.
+
+```diff
+ theme:
+-  name: rsoxs
++  name: wsu
+
+ plugins:
+-  - rsoxs
+   - search
+```

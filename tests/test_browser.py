@@ -68,6 +68,12 @@ def test_all_pages_no_browser_errors(page: Page, local_deployment: str):
     )
     page.on("pageerror", page_error_handler)
 
+    # the number of stars is not what we test, and the API is rate limited
+    page.route(
+        "https://api.github.com/**",
+        lambda route: route.fulfill(json={"stargazers_count": 1}),
+    )
+
     while to_visit:
         url = to_visit.pop()
         if url in visited:

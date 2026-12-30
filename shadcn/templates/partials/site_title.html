@@ -1,11 +1,13 @@
-<a data-slot="button" class="button ghost gap-2 hidden lg:flex"
-    {# items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 hidden h-8 lg:flex #}
-    href="{{ base_url }}/">
-    <span class="flex flex-row justify-center items-center">
+<a data-slot="button" class="button ghost gap-2.5 flex min-w-0 shrink! px-1.5" href="{{ base_url }}/">
+    <span class="flex flex-row justify-center items-center shrink-0 text-(--logo)">
         {% include "templates/icon.html" %}
     </span>
-
     {% if config.theme.show_title %}
-    <h1>{{ config.site_name }}</h1>
+    <span class="font-display text-[1.15rem] leading-none font-medium truncate">{{ config.site_name }}</span>
     {% endif %}
 </a>
+{% with project = config.extra.project or {} %}
+{% if config.theme.show_version and project.is_package and project.version %}
+<span id="project-version" class="hidden rounded-md border border-border px-1.5 py-0.5 text-xs tabular-nums text-muted-foreground sm:inline">{{ project.version }}</span>
+{% endif %}
+{% endwith %}

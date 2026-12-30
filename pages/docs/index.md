@@ -1,24 +1,19 @@
 ---
-title: Welcome to mkdocs-shadcn
-summary: Beautifully designed mkdocs theme
+title: Documentation for WSU Carbon Lab projects
 sidebar_title: Home
-description: Documentation that also shines 
-image: https://raw.githubusercontent.com/asiffer/mkdocs-shadcn/master/.github/assets/banner.png
-keywords: "mkdocs, shadcn, python" 
-external_links:
-  "shadcn/ui": https://ui.shadcn.com/docs
+summary: One MkDocs theme for our Python packages, tutorials and courses.
+description: MkDocs theme of the WSU Carbon Lab
+keywords: "mkdocs, python, wsu, x-ray"
 ---
 
+`mkdocs-wsu` gives a project the look of [X-ray Atlas](https://xrayatlas.wsu.edu): WSU crimson on neutral grays, Newsreader headings and Geist text, in light and dark.
 
-First and foremost, this is an unofficial port of [shadcn/ui](https://ui.shadcn.com/) to [MkDocs](https://www.mkdocs.org), and is not affiliated with [@shadcn](https://twitter.com/shadcn).
+It is a fork of [mkdocs-shadcn](https://github.com/asiffer/mkdocs-shadcn), so every extension and plugin documented here works the same way. This version adds what we need for Python and for teaching:
 
-The main goal of this project is to port the shadcn style to mkdocs while avoiding to turn it into a whole framework of the death.
+- the name, version and links of the project, read from `pyproject.toml`
+- terminal sessions that look like a terminal, and copy without the `$`
+- numbered notes attached to a line of code
+- diagrams written with [mermaid](https://mermaid.js.org/)
+- exercises and collapsible solutions
 
-So first it should support [built-in extensions](https://python-markdown.github.io/extensions/) and some [`pymdownx`](https://facelessuser.github.io/pymdown-extensions/) ones.
-
-
-!!! info "Migrating from mkdocs-material? "
-    In the general case, I would advise **not migrating** from [mkdocs-material](https://squidfunk.github.io/mkdocs-material/) since this theme is well established, very mature, with a lot of features we love.
-
-    You can easily migrate to this theme if your documentaion does not rely on too many extensions/plugins. Of course, this is also a good choice for your next brand new project!
-  
+Start with [Get started](./10_get_started.md), then see [Python projects](./12_python_projects.md) for a complete configuration.
